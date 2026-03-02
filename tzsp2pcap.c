@@ -1,6 +1,7 @@
 #include <sys/types.h>
 #include <sys/wait.h>
 #include <sys/param.h>
+#include <limits.h>
 #include <sys/stat.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -19,6 +20,11 @@
 #include <sys/resource.h>
 
 #include <pcap/pcap.h>
+
+/* GNU/Hurd has no hard PATH_MAX */
+#if defined(__GNU__) && !defined(PATH_MAX)
+#define PATH_MAX 4096
+#endif
 
 #define ARRAYSZ(x) (sizeof(x)/sizeof(*x))
 
